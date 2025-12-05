@@ -8,14 +8,14 @@ ARQUIVO = "usuarios.json"
 # --------------------------
 
 def carregar_usuarios():
-    if not os.path.exists(ARQUIVO):
+    if not os.path.exists(ARQUIVO):   #se o arquivo nao existir, retorna lista vazia
         return []
     with open(ARQUIVO, "r") as f:
-        return json.load(f)
+        return json.load(f)  #carrega e retorna a lista dos usuarios
 
 def salvar_usuarios(usuarios):
     with open(ARQUIVO, "w") as f:
-        json.dump(usuarios, f, indent=4)
+        json.dump(usuarios, f, indent=4) #salva a lista de usuarios no arquivo com indentação
 
 # --------------------------
 # Funções do sistema
@@ -89,3 +89,6 @@ def menu():
 
 # Executa o sistema
 menu()
+  
+
+print("Sistema atualizado")
